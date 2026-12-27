@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11131b">
+<meta name="description" content="SutyPet Twitch chat commands and Channel Point rewards.">
+<title>SutyPet — Viewer Commands</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0f16;--panel:#171a25;--panel2:#1d2130;--text:#f4f5fb;--muted:#a9aec2;--accent:#b8ff5a;--line:#2b3042}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#293047 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(920px,calc(100% - 32px));margin:0 auto;padding:52px 0 64px}
+header{text-align:center;margin-bottom:32px}.pet{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:800}
+h1{font-size:clamp(34px,7vw,54px);line-height:1.05;margin:12px 0}.intro{color:var(--muted);max-width:620px;margin:0 auto}
+.tools{display:flex;gap:10px;margin:26px 0 20px}.tools input{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:13px 15px;border-radius:12px;font:inherit;outline:none}.tools input:focus{border-color:var(--accent)}
+h2{font-size:20px;margin:30px 0 12px}.list{display:grid;gap:10px}.item{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:16px;align-items:center;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,var(--panel),#141722)}
+code{color:var(--accent);font:700 15px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.desc{color:#e2e5f0}.tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;background:#30364a;color:#cbd1e5;font-size:11px;font-weight:700;vertical-align:2px}
+.note{padding:16px 18px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;color:var(--muted);margin-top:14px}
+footer{text-align:center;color:#81879e;font-size:13px;margin-top:38px}
+.empty{display:none;color:var(--muted);padding:20px;text-align:center}
+@media(max-width:600px){main{padding-top:36px}.item{grid-template-columns:1fr;gap:4px}.tools{margin-top:22px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="pet">SutyPet · Twitch companion</div>
+<h1>Viewer Commands</h1>
+<p class="intro">Make SutyPet react, check your progress, and see how the community is doing. Type these commands in Twitch chat.</p>
+</header>
+<div class="tools"><input id="search" type="search" placeholder="Search commands…" aria-label="Search commands"></div>
+<section>
+<h2>Chat commands</h2>
+<div class="list" id="commands">
+<div class="item"><code>!joke</code><div class="desc">SutyPet tells a joke.</div></div>
+<div class="item"><code>!fact</code><div class="desc">SutyPet shares an interesting fact.</div></div>
+<div class="item"><code>!quote</code><div class="desc">SutyPet shares a quote.</div></div>
+<div class="item"><code>!rip</code><div class="desc">Plays the Death animation, followed by Laughing.</div></div>
+<div class="item"><code>!love</code><div class="desc">Triggers SutyPet’s love reaction, including heart eyes.</div></div>
+<div class="item"><code>!hug</code><div class="desc">Alias for <code>!love</code>; triggers the same love reaction.</div></div>
+<div class="item"><code>!energy</code><div class="desc">Shows SutyPet’s current energy.</div></div>
+<div class="item"><code>!mood</code><div class="desc">Shows SutyPet’s current mood.</div></div>
+<div class="item"><code>!stats</code><div class="desc">Shows your SutyPet interaction statistics.</div></div>
+<div class="item"><code>!relationship</code><div class="desc">Shows your relationship points with SutyPet.</div></div>
+<div class="item"><code>!leaderboard</code><div class="desc">Shows the viewers with the highest relationship points.</div></div>
+<div class="item"><code>!achievements</code><div class="desc">Shows your unlocked achievements and progress.</div></div>
+<div class="item"><code>!goals</code><div class="desc">Shows current community goals and their progress.</div></div>
+</div>
+<div class="empty" id="empty">No matching commands.</div>
+</section>
+<section>
+<h2>Moderator &amp; broadcaster</h2>
+<div class="list">
+<div class="item"><code>!so @username <span class="tag">MOD / BROADCASTER</span></code><div class="desc">Triggers a shoutout for the specified streamer. SutyPet points toward the clip, then sits down to watch.</div></div>
+</div>
+</section>
+<section>
+<h2>Channel Point rewards</h2>
+<div class="list">
+<div class="item"><strong>Dance</strong><div class="desc">SutyPet performs a dance.</div></div>
+<div class="item"><strong>Play Ball</strong><div class="desc">SutyPet plays with the ball.</div></div>
+</div>
+</section>
+<div class="note"><strong>Good to know:</strong> Commands may have cooldowns and can be affected by the streamer’s settings or SutyPet’s current state. Viewer reactions are queued so they do not interrupt one another. Ignored accounts cannot trigger reactions or earn relationship points. Some reactions may wait while SutyPet is recovering energy.</div>
+<footer>Unofficial viewer guide for SutyPet · Check the stream for current availability.</footer>
+</main>
+<script>
+const input=document.getElementById('search'), items=[...document.querySelectorAll('#commands .item')], empty=document.getElementById('empty');
+input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let shown=0;for(const item of items){const ok=item.textContent.toLowerCase().includes(q);item.hidden=!ok;if(ok)shown++;}empty.style.display=shown?'none':'block';});
+</script>
+</body>
+</html>
